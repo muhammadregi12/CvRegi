@@ -577,6 +577,102 @@
               </div>
             </div>
 
+            <!-- Pramuka -->
+            <div 
+              :class="[
+                'flex flex-col sm:flex-row gap-3 md:gap-4 p-3 md:p-4 lg:p-5 rounded-lg md:rounded-xl border transition-all duration-300',
+                activeTheme === 'dark' 
+                  ? 'bg-slate-800/50 border-slate-700/50 hover:border-green-500/20 md:hover:border-green-500/30' 
+                  : 'bg-gray-50/50 border-gray-200 hover:border-green-500/30'
+              ]"
+            >
+              <div class="flex-shrink-0">
+                <div 
+                  :class="[
+                    'w-10 h-10 md:w-12 md:h-12 rounded-lg flex items-center justify-center',
+                    activeTheme === 'dark' 
+                      ? 'bg-gradient-to-br from-blue-500/15 to-cyan-500/15 md:from-blue-500/20 md:to-cyan-500/20' 
+                      : 'bg-gradient-to-br from-blue-400/10 to-cyan-400/10'
+                  ]"
+                >
+                  <span 
+                    :class="activeTheme === 'dark' ? 'text-cyan-400 text-lg md:text-xl' : 'text-cyan-500 text-lg md:text-xl'"
+                  >🛠️</span>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 md:mb-3">
+                  <div class="mb-2 sm:mb-0">
+                    <h4 
+                      :class="[
+                        'text-base md:text-lg font-semibold',
+                        activeTheme === 'dark' ? 'text-white' : 'text-gray-900'
+                      ]"
+                    >
+                      Pelatih Pramuka
+                    </h4>
+                    <p 
+                      :class="activeTheme === 'dark' ? 'text-cyan-300 text-sm md:text-base' : 'text-cyan-600 text-sm md:text-base'"
+                    >
+                      Mts Sukawening
+                    </p>
+                  </div>
+                  <span 
+                    :class="[
+                      'text-xs px-2 py-0.5 md:px-3 md:py-1 rounded-full border w-fit',
+                      activeTheme === 'dark' 
+                        ? 'bg-cyan-500/10 md:bg-cyan-500/20 text-cyan-300 border-cyan-500/20 md:border-cyan-500/30' 
+                        : 'bg-cyan-100 text-cyan-700 border-cyan-300'
+                    ]"
+                  >
+                    Agustus 2024 - Juni 2025
+                  </span>
+                </div>
+                <p 
+                  :class="[
+                    'text-sm mb-2 md:mb-3 line-clamp-2 md:line-clamp-none',
+                    activeTheme === 'dark' ? 'text-gray-300' : 'text-gray-600'
+                  ]"
+                >
+                  Menyusun dan memimpin latihan jadwal rutin dan kegiatan yang akan dilakukan. Membimbing dan mengarahkan anggota pramuka dalam kegiatan perlombaan dan melakukan evaluasi dalam kegiatan yang telah dilakukan.
+                </p>
+                <div class="flex items-center gap-1.5 md:gap-2">
+                  <div 
+                    :class="[
+                      'w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center flex-shrink-0',
+                      activeTheme === 'dark' 
+                        ? 'bg-gradient-to-r from-blue-500/15 to-cyan-500/15 md:from-blue-500/30 md:to-cyan-500/30' 
+                        : 'bg-gradient-to-r from-blue-100 to-cyan-100'
+                    ]"
+                  >
+                    <svg 
+                      class="w-3 h-3 md:w-4 md:h-4" 
+                      :class="activeTheme === 'dark' ? 'text-cyan-400' : 'text-cyan-500'"
+                      fill="currentColor" 
+                      viewBox="0 0 20 20"
+                    >
+                      <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p 
+                      :class="[
+                        'text-xs md:text-sm font-medium truncate',
+                        activeTheme === 'dark' ? 'text-cyan-300' : 'text-cyan-600'
+                      ]"
+                    >
+                      Memperbaiki 50+ masalah teknis
+                    </p>
+                    <p 
+                      :class="activeTheme === 'dark' ? 'text-xs text-cyan-200/70 hidden sm:block' : 'text-xs text-cyan-500/70 hidden sm:block'"
+                    >
+                      Tingkat resolusi 95%
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Pengembang Web -->
             <div 
               :class="[
