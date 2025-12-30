@@ -263,7 +263,7 @@ const handleScroll = () => {
   scrollProgress.value = height > 0 ? winScroll / height : 0
 }
 
-const downloadCV = () => {
+const downloadCV = (event) => {
   // Create download animation effect
   const button = event?.currentTarget
   if (button) {
@@ -273,10 +273,73 @@ const downloadCV = () => {
     }, 300)
   }
   
-  // Simulate download
+  // Download CV file
+  try {
+    // Path ke file CV di folder public
+    const cvPath = '/images/porto/cv.png'
+    const cvFileName = 'CV_Muhammad_Regi.png'
+    
+    // Buat elemen link untuk download
+    const link = document.createElement('a')
+    link.href = cvPath
+    
+    // Tambahkan timestamp untuk menghindari caching
+    link.href += `?t=${Date.now()}`
+    
+    // Set atribut download dengan nama file
+    link.download = cvFileName
+    link.target = '_blank'
+    
+    // Tambahkan ke body dan klik
+    document.body.appendChild(link)
+    link.click()
+    
+    // Hapus link dari body
+    document.body.removeChild(link)
+    
+    // Optional: Tampilkan notifikasi sukses
+    showDownloadNotification()
+    
+  } catch (error) {
+    console.error('Error downloading CV:', error)
+    alert('Sorry, there was an error downloading the CV. Please try again.')
+  }
+}
+
+// Function untuk menampilkan notifikasi download
+const showDownloadNotification = () => {
+  // Buat elemen notifikasi
+  const notification = document.createElement('div')
+  notification.className = `fixed top-20 right-4 sm:right-6 px-4 py-3 rounded-lg shadow-xl transform transition-all duration-300 z-[100] ${
+    theme.value === 'dark' 
+      ? 'bg-slate-800 text-cyan-300 border border-cyan-500/20' 
+      : 'bg-white text-cyan-600 border border-cyan-400/30'
+  }`
+  notification.innerHTML = `
+    <div class="flex items-center gap-3">
+      <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <div>
+        <p class="font-semibold">CV Downloaded!</p>
+        <p class="text-sm opacity-80">Check your downloads folder</p>
+      </div>
+    </div>
+  `
+  
+  // Tambahkan ke body
+  document.body.appendChild(notification)
+  
+  // Auto remove setelah 3 detik
   setTimeout(() => {
-    alert('CV Muhammad Regi downloaded successfully!')
-  }, 500)
+    notification.style.opacity = '0'
+    notification.style.transform = 'translateX(100%)'
+    setTimeout(() => {
+      if (notification.parentNode) {
+        document.body.removeChild(notification)
+      }
+    }, 300)
+  }, 3000)
 }
 
 const scrollToTop = () => {
