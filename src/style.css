@@ -1,0 +1,292 @@
+/* style.css */
+@import "tailwindcss";
+
+/* CSS Variables untuk tema */
+:root {
+  /* Light Theme (Default) */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-card: #ffffff;
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-text-tertiary: #94a3b8;
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+  --color-accent-cyan: #22d3ee;        /* Cyan-500 */
+  --color-accent-purple: #a855f7;      /* Purple-500 */
+  --color-accent-pink: #ec4899;        /* Pink-500 */
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-light: rgba(0, 0, 0, 0.05);
+  --color-overlay: rgba(255, 255, 255, 0.8);
+  --color-skill-bg: rgba(168, 85, 247, 0.08);
+  --color-skill-border: rgba(168, 85, 247, 0.2);
+  --color-skill-text: #a78bfa;
+  --color-social-bg: rgba(255, 255, 255, 0.03);
+  --color-social-hover: rgba(34, 211, 238, 0.1);
+}
+
+.dark {
+  /* Dark Theme - Diambil dari kode asli */
+  --color-bg-primary: #000000;                /* black */
+  --color-bg-secondary: #171717;              /* neutral-900 */
+  --color-bg-card: #0f172a;                   /* slate-900/90 */
+  --color-text-primary: #ffffff;              /* white */
+  --color-text-secondary: #cbd5e1;            /* slate-300 */
+  --color-text-tertiary: #94a3b8;             /* slate-400 */
+  --color-border: rgba(255, 255, 255, 0.1);   /* white/10 */
+  --color-border-light: rgba(255, 255, 255, 0.05); /* white/5 */
+  --color-accent-cyan: #22d3ee;               /* cyan-500 */
+  --color-accent-purple: #a855f7;             /* purple-500 */
+  --color-accent-pink: #ec4899;               /* pink-500 */
+  --color-shadow: rgba(0, 0, 0, 0.3);
+  --color-shadow-light: rgba(0, 0, 0, 0.2);
+  --color-overlay: rgba(0, 0, 0, 0.8);
+  --color-skill-bg: rgba(168, 85, 247, 0.08); /* purple-500/8 */
+  --color-skill-border: rgba(168, 85, 247, 0.2); /* purple-500/20 */
+  --color-skill-text: #a78bfa;                /* purple-400 */
+  --color-social-bg: rgba(255, 255, 255, 0.03); /* white/3 */
+  --color-social-hover: rgba(34, 211, 238, 0.2); /* cyan-500/20 */
+}
+
+/* Animations - tetap sama */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes press {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes expand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 4rem;
+    opacity: 1;
+  }
+}
+
+@keyframes particle-float-1 {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-15px) translateX(10px); }
+  66% { transform: translateY(10px) translateX(-5px); }
+}
+
+@keyframes particle-float-2 {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-10px) translateX(-8px); }
+  66% { transform: translateY(15px) translateX(5px); }
+}
+
+@keyframes particle-float-3 {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-12px) translateX(3px); }
+  66% { transform: translateY(8px) translateX(-10px); }
+}
+
+/* Global styles */
+* {
+  transition: background-color 0.3s ease, 
+              border-color 0.3s ease, 
+              color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-accent-cyan), var(--color-accent-purple));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #06b6d4, #9333ea);
+}
+
+/* Utility classes */
+.text-gradient {
+  background: linear-gradient(90deg, 
+    var(--color-accent-cyan), 
+    var(--color-accent-purple), 
+    var(--color-accent-pink)
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s linear infinite;
+}
+
+.text-gradient-2 {
+  background: linear-gradient(90deg, 
+    var(--color-accent-cyan), 
+    var(--color-accent-purple)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-card {
+  background: linear-gradient(135deg, 
+    var(--color-bg-card) 0%, 
+    color-mix(in srgb, var(--color-bg-card) 90%, transparent) 100%
+  );
+}
+
+/* Animation classes */
+.animate-gradient-rotate {
+  background: linear-gradient(90deg, 
+    var(--color-accent-cyan), 
+    var(--color-accent-purple), 
+    var(--color-accent-pink)
+  );
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease forwards;
+  opacity: 0;
+}
+
+.animate-expand {
+  animation: expand 0.8s ease forwards;
+  opacity: 0;
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+.animate-press {
+  animation: press 0.3s ease-in-out;
+}
+
+/* Vue transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Particle animations */
+.particle-0 {
+  animation: particle-float-1 12s ease-in-out infinite;
+}
+.particle-1 {
+  animation: particle-float-2 16s ease-in-out infinite;
+  animation-delay: 1s;
+}
+.particle-2 {
+  animation: particle-float-3 14s ease-in-out infinite;
+  animation-delay: 2s;
+}
+.particle-3 {
+  animation: particle-float-1 18s ease-in-out infinite;
+  animation-delay: 3s;
+}
+.particle-4 {
+  animation: particle-float-2 13s ease-in-out infinite;
+  animation-delay: 4s;
+}
