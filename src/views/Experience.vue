@@ -274,7 +274,7 @@
                 </div>
                 <p 
                   :class="[
-                    'text-sm mb-3 md:mb-3 line-clamp-2 md:line-clamp-none',
+                    'text-sm mb-3 md:mb-3',
                     activeTheme === 'dark' ? 'text-gray-300' : 'text-gray-600'
                   ]"
                 >
@@ -404,7 +404,7 @@
                 </div>
                 <p 
                   :class="[
-                    'text-sm mb-3 md:mb-3 line-clamp-2 md:line-clamp-none',
+                    'text-sm mb-3 md:mb-3',
                     activeTheme === 'dark' ? 'text-gray-300' : 'text-gray-600'
                   ]"
                 >
@@ -534,7 +534,7 @@
                 </div>
                 <p 
                   :class="[
-                    'text-sm mb-2 md:mb-3 line-clamp-2 md:line-clamp-none',
+                    'text-sm mb-2 md:mb-3',
                     activeTheme === 'dark' ? 'text-gray-300' : 'text-gray-600'
                   ]"
                 >
@@ -630,7 +630,7 @@
                 </div>
                 <p 
                   :class="[
-                    'text-sm mb-2 md:mb-3 line-clamp-2 md:line-clamp-none',
+                    'text-sm mb-2 md:mb-3',
                     activeTheme === 'dark' ? 'text-gray-300' : 'text-gray-600'
                   ]"
                 >
@@ -653,21 +653,6 @@
                     >
                       <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
                     </svg>
-                  </div>
-                  <div class="min-w-0">
-                    <p 
-                      :class="[
-                        'text-xs md:text-sm font-medium truncate',
-                        activeTheme === 'dark' ? 'text-cyan-300' : 'text-cyan-600'
-                      ]"
-                    >
-                      Memperbaiki 50+ masalah teknis
-                    </p>
-                    <p 
-                      :class="activeTheme === 'dark' ? 'text-xs text-cyan-200/70 hidden sm:block' : 'text-xs text-cyan-500/70 hidden sm:block'"
-                    >
-                      Tingkat resolusi 95%
-                    </p>
                   </div>
                 </div>
               </div>
@@ -728,11 +713,11 @@
                   </div>
                   <p 
                     :class="[
-                      'text-sm md:text-base mb-3 md:mb-4 line-clamp-2 md:line-clamp-none',
+                      'text-sm md:text-base mb-3 md:mb-4',
                       activeTheme === 'dark' ? 'text-gray-200' : 'text-gray-700'
                     ]"
                   >
-                    Belajar membuat CV yang baik dan sesuai dengan kebutuhan. Mendesain ulang dan memperbaiki website yayasan al-kautsar lembang menggunakan bahasa pemrograman php native.
+                    Belajar membuat CV yang baik dan sesuai dengan kebutuhan. Mendesain ulang dan memperbaiki website yayasan al-kautsar lembang menggunakan php native.
                   </p>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3 md:mb-4">
                     <div class="space-y-1.5 md:space-y-2">
@@ -831,7 +816,7 @@
                           activeTheme === 'dark' ? 'text-emerald-300' : 'text-emerald-600'
                         ]"
                       >
-                        Meningkatkan performa website sebesar 60%
+                        Meningkatkan performa website
                       </p>
                       <p 
                         :class="activeTheme === 'dark' ? 'text-xs text-emerald-200/70 hidden sm:block' : 'text-xs text-emerald-500/70 hidden sm:block'"

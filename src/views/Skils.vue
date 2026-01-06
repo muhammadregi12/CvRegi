@@ -192,8 +192,8 @@
                   :alt="skill.name"
                   class="w-10 h-10 object-contain transition-transform duration-300 group-hover:scale-110"
                   :class="{ 
-                    'filter brightness-0 invert': skill.logoNeedsInvert && activeTheme === 'dark',
-                    'filter brightness-0': skill.logoNeedsInvert && activeTheme === 'light'
+                    'filter invert': skill.logoNeedsInvert && activeTheme === 'dark',
+                    'filter grayscale': skill.logoNeedsInvert && activeTheme === 'light'
                   }"
                 />
               </div>

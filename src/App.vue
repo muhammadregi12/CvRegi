@@ -64,69 +64,26 @@ const isAppLoading = ref(true)
 
 // State untuk routing tanpa Vue Router
 const activePage = ref('home')
-const STORAGE_KEY = 'portfolio_preferred_page' // Untuk preferensi pengguna
 const SESSION_KEY = 'portfolio_current_session_page' // Untuk sesi berpindah halaman
 
 // Mendapatkan halaman awal
 const getInitialPage = () => {
-  // 1. Cek apakah ini refresh (ada session storage)
   const sessionPage = sessionStorage.getItem(SESSION_KEY)
-  
-  // 2. Jika ada session page (berarti refresh), gunakan itu
-  if (sessionPage) {
-    return sessionPage
-  }
-  
-  // 3. Jika tidak ada session (pertama kali buka), cek preferensi pengguna
-  const preferredPage = localStorage.getItem(STORAGE_KEY)
-  const availablePages = ['home', 'skils', 'portfolio', 'experience', 'contact'] 
-  
-  // 4. Jika ada preferensi dan valid, gunakan preferensi
-  if (preferredPage && availablePages.includes(preferredPage)) {
-    return preferredPage
-  }
-  
-  // 5. Default ke home
-  return 'home'
+  return sessionPage || 'home'
 }
 
-// Menyimpan preferensi halaman (saat user memilih halaman)
-const savePreferredPage = (pageName) => {
-  localStorage.setItem(STORAGE_KEY, pageName)
-}
-
-// Menyimpan halaman sesi (saat berpindah halaman)
-const saveSessionPage = (pageName) => {
-  sessionStorage.setItem(SESSION_KEY, pageName)
-}
-
-// Menghapus halaman sesi (saat aplikasi baru dibuka)
-const clearSessionPage = () => {
-  sessionStorage.removeItem(SESSION_KEY)
-}
 
 // Inisialisasi theme dan halaman
 onMounted(() => {
   initTheme()
-  
-  // Hapus session page jika ini adalah pembukaan baru
-  // Cek apakah ada flag bahwa aplikasi baru dibuka
-  const isNewSession = !sessionStorage.getItem('app_initialized')
-  
-  if (isNewSession) {
-    // Tandai bahwa aplikasi sudah diinisialisasi dalam sesi ini
-    sessionStorage.setItem('app_initialized', 'true')
-    // Hapus halaman sesi sebelumnya
-    clearSessionPage()
-  }
-  
+
   activePage.value = getInitialPage()
-  
-  // Simulasi loading untuk pertama kali
+
   setTimeout(() => {
     isAppLoading.value = false
   }, 1500)
 })
+
 
 // Mapping komponen halaman
 const pageComponents = {
@@ -144,16 +101,11 @@ const currentComponent = computed(() => {
 
 // Fungsi untuk mengganti halaman
 const changePage = (pageName) => {
-  console.log(`Changing page to: ${pageName}`)
   activePage.value = pageName
-  
-  // Simpan sebagai preferensi pengguna (untuk pembukaan berikutnya)
-  savePreferredPage(pageName)
-  
-  // Simpan juga untuk sesi (untuk refresh)
-  saveSessionPage(pageName)
-  
-  // Scroll ke atas saat ganti halaman
+
+  // Simpan hanya untuk sesi (refresh)
+  sessionStorage.setItem(SESSION_KEY, pageName)
+
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
