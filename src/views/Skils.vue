@@ -130,7 +130,7 @@
               ]"
             ></div>
             <span class="flex items-center gap-2 relative z-10">
-              <span class="text-lg">{{ category.icon }}</span>
+              <span class="text-lg">  <font-awesome-icon :icon="['fas', category.icon]" class="text-base" /></span>
               {{ category.name }}
             </span>
           </button>
@@ -311,6 +311,22 @@
 <script>
 import { computed } from 'vue'
 import { useThemeStore } from '../stores/theme'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { 
+  faGlobe, 
+  faCode, 
+  faPalette, 
+  faGears, 
+  faDatabase, 
+  faScrewdriverWrench, 
+  faBook, 
+  faMagnifyingGlass 
+} from '@fortawesome/free-solid-svg-icons'
+
+library.add(faGlobe, faCode, faPalette, faGears, faDatabase, faScrewdriverWrench, faBook, faMagnifyingGlass)
+
+
 
 export default {
   name: 'SkillsPage',
@@ -323,20 +339,23 @@ export default {
       activeTheme
     }
   },
+
+  
   
   data() {
     return {
       activeCategory: 'all',
       hoveredSkill: null,
       categories: [
-        { id: 'all', name: 'Semua Skill', icon: '🌐' },
-        { id: 'language', name: 'Bahasa Pemrograman', icon: '💻' },
-        { id: 'frontend', name: 'Framework Frontend', icon: '🎨' },
-        { id: 'backend', name: 'Framework Backend', icon: '⚙️' },
-        { id: 'database', name: 'Database', icon: '🗄️' },
-        { id: 'tool', name: 'Tools', icon: '🛠️' },
-        { id: 'other', name: 'Lainnya', icon: '📚' }
+        { id: 'all', name: 'Semua Skill', icon: 'globe' },
+        { id: 'language', name: 'Bahasa Pemrograman', icon: 'code' },
+        { id: 'frontend', name: 'Framework Frontend', icon: 'palette' },
+        { id: 'backend', name: 'Framework Backend', icon: 'gears' },
+        { id: 'database', name: 'Database', icon: 'database' },
+        { id: 'tool', name: 'Tools', icon: 'screwdriver-wrench' },
+        { id: 'other', name: 'Lainnya', icon: 'book' }
       ],
+
       skills: [
         // Bahasa Pemrograman
         { 

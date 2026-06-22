@@ -140,7 +140,7 @@
               ]"
             ></div>
             <span class="flex items-center gap-1 md:gap-2 relative z-10 whitespace-nowrap">
-              <span class="text-sm md:text-lg">{{ filter.icon }}</span>
+              <span class="text-sm md:text-lg">  <font-awesome-icon :icon="['fas', filter.icon]" /></span>
               {{ filter.name }}
             </span>
           </button>
@@ -201,7 +201,7 @@
                             ? 'bg-black/60 text-white border-white/10' 
                             : 'bg-white/80 text-gray-800 border-gray-300/50'
                         ]">
-                    {{ tag.length > 10 ? tag.substring(0, 10) + '...' : tag }}
+                    {{ tag }}
                   </span>
                 </div>
               </div>
@@ -271,20 +271,20 @@
                          ? 'bg-gray-800/30 border-white/5 hover:border-cyan-500/30' 
                          : 'bg-gray-100/50 border-gray-200 hover:border-cyan-500/30'
                      ]">
-                  <span class="text-sm md:text-base group-hover/tech:scale-110 transition-transform duration-300">{{ tech.icon }}</span>
+                  <span class="text-sm md:text-base group-hover/tech:scale-110 transition-transform duration-300">  <font-awesome-icon :icon="getTechIcon(tech.name)" /></span>
                   <span :class="[
-                    'text-xs md:text-sm',
+                    'text-xs md:text-sm whitespace-nowrap',
                     activeTheme === 'dark' ? 'text-gray-300' : 'text-gray-600'
-                  ]">{{ tech.name.length > 6 ? tech.name.substring(0, 6) + '...' : tech.name }}</span>
+                  ]">{{ tech.name }}</span>
                 </div>
-                <div v-if="project.technologies.length > 4" 
+                <div v-if="project.technologies.length" 
                      :class="[
                        'flex items-center gap-1 px-2 md:px-3 py-1 md:py-2 rounded-md md:rounded-lg border',
                        activeTheme === 'dark' 
                          ? 'bg-gray-800/30 border-white/5 text-gray-400' 
                          : 'bg-gray-100/50 border-gray-200 text-gray-600'
                      ]">
-                  <span class="text-xs md:text-sm">+{{ project.technologies.length - 4 }}</span>
+                  <span class="text-xs md:text-sm">+{{ project.technologies.length }}</span>
                 </div>
               </div>
             </div>
@@ -346,7 +346,8 @@
         class="text-center py-8 md:py-16 z-20 transform transition-all duration-1000"
         :class="{'opacity-100 scale-100': emptyStateVisible, 'opacity-0 scale-95': !emptyStateVisible}"
       >
-        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-bounce">🚀</div>
+        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-bounce">  <font-awesome-icon :icon="['fas', 'rocket']" />
+        </div>
         <h3 
           :class="[
             'text-lg md:text-xl lg:text-2xl font-bold mb-1 md:mb-2',
@@ -370,6 +371,20 @@
 <script>
 import { computed } from 'vue'
 import { useThemeStore } from '../stores/theme'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { 
+  faLaravel, faVuejs, faReact, faNodeJs, faBootstrap, 
+  faPhp, faDocker, faGithub, faEthereum 
+} from '@fortawesome/free-brands-svg-icons'
+import { 
+  faFolder, faRocket, faDatabase, faServer, faPalette, faLink, faCubes, faGears 
+} from '@fortawesome/free-solid-svg-icons'
+
+library.add(
+  faLaravel, faVuejs, faReact, faNodeJs, faBootstrap, faPhp, faDocker, faGithub, faEthereum,
+  faFolder, faRocket, faDatabase, faServer, faPalette, faLink, faCubes, faGears
+)
 
 export default {
   name: 'PortfolioPage',
@@ -394,7 +409,7 @@ export default {
       indicatorVisible: false,
       observer: null,
       filters: [
-        { id: 'all', name: 'Semua Proyek', icon: '📁' },
+        { id: 'all', name: 'Semua Proyek', icon: 'folder' },
       ],
       projects: [
         {
@@ -443,10 +458,10 @@ export default {
           color: '#ec4899',
           tags: ['Company Profile', 'Organisasi', 'Responsive'],
           technologies: [
-            { name: 'React', icon: '🐦' },
-            { name: 'Laravel', icon: '🎯' },
-            { name: 'MySQL', icon: '🔥' },
-            { name: 'Tailwind', icon: '📊' }
+            { name: 'React' },
+            { name: 'Laravel' },
+            { name: 'MySQL' },
+            { name: 'Tailwind' }
           ],
           liveUrl: 'https://mekar-budaya.com/',
           codeUrl: '#'
@@ -569,6 +584,34 @@ export default {
     }
   },
   methods: {
+
+    getTechIcon(techName) {
+    const map = {
+      'Laravel':      ['fab', 'laravel'],
+      'Vue.js':       ['fab', 'vuejs'],
+      'React':        ['fab', 'react'],
+      'Node.js':      ['fab', 'node-js'],
+      'Bootstrap':    ['fab', 'bootstrap'],
+      'PHP':          ['fab', 'php'],
+      'Docker':       ['fab', 'docker'],
+      'Blockchain':   ['fab', 'ethereum'],
+      'Solidity':     ['fab', 'ethereum'],
+      // tidak ada brand icon resmi gratis → pakai icon generik sesuai jenis
+      'MySQL':        ['fas', 'database'],
+      'MongoDB':      ['fas', 'database'],
+      'PostgreSQL':   ['fas', 'database'],
+      'Express':      ['fas', 'server'],
+      'Express.js':   ['fas', 'server'],
+      'Codeigniter':  ['fas', 'server'],
+      'Livewire':     ['fas', 'gears'],
+      'Tailwind':     ['fas', 'palette'],
+      'Midtrans':     ['fas', 'link'],
+      'Rajaongkir':   ['fas', 'link'],
+      'O2AuthGoogle': ['fas', 'link'],
+    }
+    return map[techName] || ['fas', 'cubes']
+  },
+
     setActiveFilter(filterId) {
       this.activeFilter = filterId
       this.animateFilterChange()

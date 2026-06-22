@@ -31,21 +31,21 @@
         'absolute top-1/4 left-4 md:left-10 text-3xl md:text-4xl animate-float hidden sm:block',
         activeTheme === 'dark' ? 'text-cyan-400/20' : 'text-cyan-500/30'
       ]"
-    >🎓</div>
+    ><font-awesome-icon :icon="['fas', 'graduation-cap']" /></div>
     <div 
       :class="[
         'absolute bottom-1/4 right-4 md:right-10 text-3xl md:text-4xl animate-float hidden sm:block',
         activeTheme === 'dark' ? 'text-purple-400/20' : 'text-purple-500/30'
       ]"
       style="animation-delay: 0.5s;"
-    >🏆</div>
+    ><font-awesome-icon :icon="['fas', 'trophy']" /></div>
     <div 
       :class="[
         'absolute top-1/3 right-1/4 text-2xl md:text-3xl animate-float hidden sm:block',
         activeTheme === 'dark' ? 'text-pink-400/20' : 'text-pink-500/30'
       ]"
       style="animation-delay: 1s;"
-    >📚</div>
+    ><font-awesome-icon :icon="['fas', 'book']" /></div>
 
     <div 
       :class="[
@@ -186,7 +186,7 @@
                     : 'bg-gradient-to-br from-green-400 to-emerald-500'
                 ]"
               >
-                <span class="text-white text-xl md:text-2xl">💼</span>
+                <span class="text-white text-xl md:text-2xl"><font-awesome-icon :icon="['fas', 'briefcase']" /></span>
               </div>
               <div>
                 <h3 
@@ -241,7 +241,7 @@
                 >
                   <span 
                     :class="activeTheme === 'dark' ? 'text-pink-400 text-lg md:text-xl' : 'text-pink-500 text-lg md:text-xl'"
-                  >🎨</span>
+                  ><font-awesome-icon :icon="['fas', 'palette']" /></span>
                 </div>
               </div>
               <div class="flex-1 min-w-0">
@@ -253,7 +253,7 @@
                         activeTheme === 'dark' ? 'text-white' : 'text-gray-900'
                       ]"
                     >
-                      Freelance Web Developer
+                      Freelance Software Engineering
                     </h4>
                     <p 
                       :class="activeTheme === 'dark' ? 'text-pink-300 text-sm md:text-base' : 'text-pink-600 text-sm md:text-base'"
@@ -371,7 +371,7 @@
                 >
                   <span 
                     :class="activeTheme === 'dark' ? 'text-pink-400 text-lg md:text-xl' : 'text-pink-500 text-lg md:text-xl'"
-                  >🎨</span>
+                  ><font-awesome-icon :icon="['fas', 'palette']" /></span>
                 </div>
               </div>
               <div class="flex-1 min-w-0">
@@ -501,7 +501,7 @@
                 >
                   <span 
                     :class="activeTheme === 'dark' ? 'text-cyan-400 text-lg md:text-xl' : 'text-cyan-500 text-lg md:text-xl'"
-                  >🛠️</span>
+                  ><font-awesome-icon :icon="['fas', 'screwdriver-wrench']" /></span>
                 </div>
               </div>
               <div class="flex-1 min-w-0">
@@ -597,7 +597,7 @@
                 >
                   <span 
                     :class="activeTheme === 'dark' ? 'text-cyan-400 text-lg md:text-xl' : 'text-cyan-500 text-lg md:text-xl'"
-                  >🛠️</span>
+                  ><font-awesome-icon :icon="['fas', 'screwdriver-wrench']" /></span>
                 </div>
               </div>
               <div class="flex-1 min-w-0">
@@ -636,25 +636,7 @@
                 >
                   Menyusun dan memimpin latihan jadwal rutin dan kegiatan yang akan dilakukan. Membimbing dan mengarahkan anggota pramuka dalam kegiatan perlombaan dan melakukan evaluasi dalam kegiatan yang telah dilakukan.
                 </p>
-                <div class="flex items-center gap-1.5 md:gap-2">
-                  <div 
-                    :class="[
-                      'w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center flex-shrink-0',
-                      activeTheme === 'dark' 
-                        ? 'bg-gradient-to-r from-blue-500/15 to-cyan-500/15 md:from-blue-500/30 md:to-cyan-500/30' 
-                        : 'bg-gradient-to-r from-blue-100 to-cyan-100'
-                    ]"
-                  >
-                    <svg 
-                      class="w-3 h-3 md:w-4 md:h-4" 
-                      :class="activeTheme === 'dark' ? 'text-cyan-400' : 'text-cyan-500'"
-                      fill="currentColor" 
-                      viewBox="0 0 20 20"
-                    >
-                      <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
-                    </svg>
-                  </div>
-                </div>
+                
               </div>
             </div>
 
@@ -677,7 +659,7 @@
                         : 'bg-gradient-to-br from-emerald-400 to-green-500'
                     ]"
                   >
-                    <span class="text-white text-xl md:text-2xl">🌐</span>
+                    <span class="text-white text-xl md:text-2xl"><font-awesome-icon :icon="['fas', 'globe']" /></span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -881,7 +863,7 @@
                       : 'bg-gradient-to-br from-cyan-400 to-cyan-500'
                   ]"
                 >
-                  <span class="text-white text-xl md:text-2xl">🎓</span>
+                  <span class="text-white text-xl md:text-2xl"><font-awesome-icon :icon="['fas', 'graduation-cap']" /></span>
                 </div>
                 <div>
                   <h3 
@@ -936,7 +918,7 @@
                   >
                     <span 
                       :class="activeTheme === 'dark' ? 'text-cyan-400 text-base md:text-lg' : 'text-cyan-500 text-base md:text-lg'"
-                    >🏫</span>
+                    ><font-awesome-icon :icon="['fas', 'school']" /></span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -1018,7 +1000,7 @@
                   >
                     <span 
                       :class="activeTheme === 'dark' ? 'text-cyan-400 text-base md:text-lg' : 'text-cyan-500 text-base md:text-lg'"
-                    >🏫</span>
+                    ><font-awesome-icon :icon="['fas', 'school']" /></span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -1100,7 +1082,7 @@
                   >
                     <span 
                       :class="activeTheme === 'dark' ? 'text-cyan-400 text-base md:text-lg' : 'text-cyan-500 text-base md:text-lg'"
-                    >🏫</span>
+                    ><font-awesome-icon :icon="['fas', 'school']" /></span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -1182,7 +1164,7 @@
                   >
                     <span 
                       :class="activeTheme === 'dark' ? 'text-cyan-400 text-base md:text-lg' : 'text-cyan-500 text-base md:text-lg'"
-                    >🏫</span>
+                    ><font-awesome-icon :icon="['fas', 'school']" /></span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -1352,7 +1334,7 @@
                       : 'bg-gradient-to-br from-purple-400 to-purple-500'
                   ]"
                 >
-                  <span class="text-white text-xl md:text-2xl">🏅</span>
+                  <span class="text-white text-xl md:text-2xl"><font-awesome-icon :icon="['fas', 'medal']" /></span>
                 </div>
                 <div>
                   <h3 
@@ -1406,7 +1388,7 @@
                           : 'bg-gradient-to-br from-pink-400 to-pink-500'
                       ]"
                     >
-                      <span class="text-white text-lg md:text-xl">👑</span>
+                      <span class="text-white text-lg md:text-xl"><font-awesome-icon :icon="['fas', 'crown']" /></span>
                     </div>
                   </div>
                   <div class="flex-1 min-w-0">
@@ -1499,7 +1481,7 @@
                   >
                     <span 
                       :class="activeTheme === 'dark' ? 'text-yellow-400 text-base md:text-lg' : 'text-yellow-500 text-base md:text-lg'"
-                    >🔥</span>
+                    ><font-awesome-icon :icon="['fas', 'fire']" /></span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -1632,7 +1614,7 @@
                   >
                     <span 
                       :class="activeTheme === 'dark' ? 'text-blue-400 text-base md:text-lg' : 'text-blue-500 text-base md:text-lg'"
-                    >👨‍🎓</span>
+                    ><font-awesome-icon :icon="['fas', 'user-graduate']" /></span>
                   </div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -1802,10 +1784,24 @@
 <script>
 import { computed } from 'vue'
 import { useThemeStore } from '../stores/theme'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { 
+  faGraduationCap, faTrophy, faBook, faBriefcase, faPalette, 
+  faScrewdriverWrench, faGlobe, faSchool, faMedal, faCrown, 
+  faFire, faUserGraduate 
+} from '@fortawesome/free-solid-svg-icons'
+
+library.add(
+  faGraduationCap, faTrophy, faBook, faBriefcase, faPalette, 
+  faScrewdriverWrench, faGlobe, faSchool, faMedal, faCrown, 
+  faFire, faUserGraduate
+)
 
 export default {
   name: 'ExperiencePage',
-  
+  components: { FontAwesomeIcon },
+
   setup() {
     const themeStore = useThemeStore()
     const activeTheme = computed(() => themeStore.activeTheme)

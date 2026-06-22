@@ -76,7 +76,7 @@
                 class="text-xs sm:text-sm font-medium"
                 :class="theme === 'dark' ? 'text-cyan-300/80' : 'text-cyan-600/80'"
               >
-                Fullstack Developer
+                Software Engineering
               </p>
             </div>
           </div>
