@@ -92,7 +92,7 @@
             
             <!-- Main image - ukuran responsive -->
             <img
-              src="/src/assets/images/profile/regi.png"
+              src="/src/assets/images/profile/regi1.jpeg"
               :class="[
                 'relative w-48 h-64 sm:w-56 sm:h-72 md:w-60 md:h-80 object-cover rounded-lg lg:rounded-xl border shadow-lg lg:shadow-xl group-hover:scale-102 transition-all duration-300 z-10',
                 activeTheme === 'dark' 
@@ -114,7 +114,7 @@
           </div>
           
           <!-- Floating badge - position adjust untuk mobile -->
-          <div 
+          <!-- <div 
             :class="[
               'absolute -bottom-2 right-2 md:right-4 bg-gradient-to-r text-white px-2 md:px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-float-slow z-30',
               activeTheme === 'dark' 
@@ -122,8 +122,8 @@
                 : 'from-cyan-400 to-purple-500'
             ]"
           >
-            WEB DEV
-          </div>
+            Engineering
+          </div> -->
         </div>
       </div>
 
@@ -168,7 +168,7 @@
             class="text-lg sm:text-xl md:text-2xl font-semibold animate-slide-up" 
             style="animation-delay: 0.4s;"
           >
-            <span class="text-gradient-2">Fullstack Developer</span>
+            <span class="text-gradient-2">Software Engineering</span>
           </h2>
         </div>
 
@@ -181,9 +181,8 @@
             ]"
             style="animation-delay: 0.5s;"
           >
-            Junior Fullstack Developer yang berfokus pada pengembangan web dengan bahasa pemrograman modern.
+            Junior Software Engineering yang berfokus pada pengembangan web dan mobile dengan bahasa pemrograman modern.
             Berpengalaman membangun fitur frontend, integrasi backend, serta menjaga kualitas dan performa aplikasi.
-
           </p>
         </div>
 
