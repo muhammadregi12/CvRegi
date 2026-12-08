@@ -181,8 +181,7 @@
             ]"
             style="animation-delay: 0.5s;"
           >
-            Junior Software Engineering yang berfokus pada pengembangan web dan mobile dengan bahasa pemrograman modern.
-            Berpengalaman membangun fitur frontend, integrasi backend, serta menjaga kualitas dan performa aplikasi.
+            Software Engineer yang berfokus pada pengembangan aplikasi web dan mobile menggunakan berbagai teknologi dan bahasa pemrograman modern. Memiliki pengalaman dalam membangun antarmuka frontend, mengintegrasikan layanan backend, serta mengembangkan aplikasi yang fungsional, responsif, dan optimal. Memiliki ketertarikan pada teknologi Web3 dan blockchain, serta antusias mengeksplorasi inovasi teknologi untuk menciptakan solusi digital yang efektif dan berkelanjutan.
           </p>
         </div>
 

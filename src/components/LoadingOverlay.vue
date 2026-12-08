@@ -15,10 +15,10 @@
         <!-- Central pulsing orb -->
         <div class="absolute inset-12 bg-gradient-to-br from-cyan-400/90 via-purple-400/80 to-pink-400/90 rounded-full animate-pulse-soft shadow-xl shadow-cyan-500/30"></div>
         
-        <!-- Animated emoji container -->
+        <!-- Animated icon container -->
         <div class="absolute inset-12 flex items-center justify-center">
-          <div class="text-4xl animate-bounce-rotate">
-            {{ currentEmoji }}
+          <div class="text-4xl text-white animate-bounce-rotate">
+            <font-awesome-icon :icon="['fas', currentIcon]" />
           </div>
         </div>
         
@@ -43,14 +43,15 @@
         <div class="h-full bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full animate-progress"></div>
       </div>
       
-      <!-- Emoji trail effect -->
-      <div class="flex justify-center mt-6 space-x-2">
-        <span v-for="(emoji, index) in emojiTrail" 
-              :key="index" 
-              class="text-2xl opacity-0 animate-trail"
-              :style="{ animationDelay: `${index * 0.2}s` }">
-          {{ emoji }}
-        </span>
+      <!-- Icon trail effect -->
+      <div class="flex justify-center mt-6 space-x-3 text-cyan-300">
+        <font-awesome-icon
+          v-for="(icon, index) in iconTrail"
+          :key="index"
+          :icon="['fas', icon]"
+          class="text-2xl opacity-0 animate-trail"
+          :style="{ animationDelay: `${index * 0.2}s` }"
+        />
       </div>
     </div>
   </div>
@@ -67,7 +68,7 @@ export default {
   },
   data() {
     return {
-      emojis: ['✨', '⚡', '🌟', '💫', '🎯', '🚀', '🔥', '💎', '🌈', '🎨'],
+      icons: ['wand-magic-sparkles', 'bolt', 'star', 'circle-nodes', 'bullseye', 'rocket', 'fire', 'gem', 'palette'],
       subtitles: [
         'Menyiapkan portofolio yang spesial...',
         'Hampir selesai...',
@@ -80,15 +81,15 @@ export default {
         'Hanya sebentar lagi ...',
         'Hampir siap ...'
       ],
-      currentEmojiIndex: 0,
+      currentIconIndex: 0,
       currentSubtitleIndex: 0,
       currentTextIndex: 0,
-      emojiTrail: ['✨', '🌟', '💫', '⚡', '🎯']
+      iconTrail: ['wand-magic-sparkles', 'star', 'bolt', 'rocket', 'bullseye']
     }
   },
   computed: {
-    currentEmoji() {
-      return this.emojis[this.currentEmojiIndex];
+    currentIcon() {
+      return this.icons[this.currentIconIndex];
     },
     currentSubtitle() {
       return this.subtitles[this.currentSubtitleIndex];
@@ -106,9 +107,9 @@ export default {
   },
   methods: {
     startAnimations() {
-      // Rotate emoji every 1.5 seconds
-      this.emojiInterval = setInterval(() => {
-        this.currentEmojiIndex = (this.currentEmojiIndex + 1) % this.emojis.length;
+      // Rotate icon every 1.5 seconds
+      this.iconInterval = setInterval(() => {
+        this.currentIconIndex = (this.currentIconIndex + 1) % this.icons.length;
       }, 1500);
       
       // Change subtitle every 3 seconds
@@ -117,10 +118,10 @@ export default {
         this.currentTextIndex = (this.currentTextIndex + 1) % this.loadingTexts.length;
       }, 3000);
       
-      // Animate emoji trail
+      // Animate icon trail
       this.trailInterval = setInterval(() => {
-        this.emojiTrail = this.emojiTrail.map(() => 
-          this.emojis[Math.floor(Math.random() * this.emojis.length)]
+        this.iconTrail = this.iconTrail.map(() =>
+          this.icons[Math.floor(Math.random() * this.icons.length)]
         );
       }, 2000);
     },
@@ -136,8 +137,8 @@ export default {
       };
     }
   },
-  beforeDestroy() {
-    if (this.emojiInterval) clearInterval(this.emojiInterval);
+  beforeUnmount() {
+    if (this.iconInterval) clearInterval(this.iconInterval);
     if (this.subtitleInterval) clearInterval(this.subtitleInterval);
     if (this.trailInterval) clearInterval(this.trailInterval);
   }
